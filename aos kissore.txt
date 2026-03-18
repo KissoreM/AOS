@@ -1,0 +1,40 @@
+Program: 7
+Implementation of Distributed Scheduling
+tasks = [5, 2, 7, 1, 4]
+load = [0, 0, 0]
+for i, task in enumerate(tasks):
+ min_processor = load.index(min(load))
+ load[min_processor] += task
+ print(f"Task {i+1} assigned to Processor {min_processor+1}")
+for i in range(len(load)):
+ print(f"Processor {i+1} Load = {load[i]}")
+
+
+
+Program: 8
+Implementation of Clock Synchronization
+server = 100
+clients = [95, 97, 103]
+print("Server Clock =", server)
+for i in range(len(clients)):
+ print(f"Client {i+1} before sync = {clients[i]}")
+ clients[i] = server
+ print(f"Client {i+1} after sync = {clients[i]}")
+
+
+
+Program: 9
+Implementation of Concurrency Control Algorithms
+flag = [False, False]
+turn = 0
+def process(i):
+ global turn
+ j = 1 - i
+ flag[i] = True
+ turn = j
+ while flag[j] and turn == j:
+ pass
+ print(f"Process {i} is in critical section")
+ flag[i] = False
+process(0)
+process(1)
